@@ -1,3 +1,5 @@
+const INTERNAL_HOST = /** @type {{ COOP_INTERNAL_HOST?: string }} */ (globalThis).COOP_INTERNAL_HOST || 'homelab.example';
+const UNRAID_URL = /** @type {{ COOP_UNRAID_URL?: string }} */ (globalThis).COOP_UNRAID_URL || `https://unraid.${INTERNAL_HOST}/`;
 const apps = [
  {id:"coopadmin",group:"admin",name:"COOP ADMIN",title:"Household access",description:"Invite people and set which apps they can use. Owner login and Tailscale.",url:"https://admin.fatpigeon.ca/",action:"Open Coop Admin",glyph:"♙",access:"TAILSCALE · OWNER"},
  {id:'watch',group:'household',name:'JELLYFIN',title:'Movies and TV',description:'The family library. Includes the one you fell asleep during.',url:'https://coop.fatpigeon.ca/watch.html',action:'Start watching',glyph:'▣',access:''},
@@ -9,15 +11,15 @@ const apps = [
  {id:'homing',group:'tool',name:'HOMINGPIGEON',title:'Check an email',description:'Paste a header and see where the mail came from. Stays in your browser.',url:'https://homing.fatpigeon.ca/',action:'Open Homing Pigeon',glyph:'✉',access:''},
  {id:'crackers',group:'tool',name:'CRACKERS',title:'FPV workbench',description:'Drone parts and builds. Home network or Tailscale.',url:'http://crackers.fatpigeon.ca:3005/',action:'Open Crackers',glyph:'✚',access:'HOME / TAILSCALE'},
  {id:'website',group:'tool',name:'SKRZYPEK.CA',title:"Matt's site",description:'The regular website. Fewer pigeons.',url:'https://skrzypek.ca/',action:'Open skrzypek.ca',glyph:'⌂',access:''},
- {id:'unraid',group:'admin',name:'UNRAID',title:'The server',description:"Disks, containers, and the buttons you shouldn't press.",url:'https://192-168-2-123.200da67cf4d9bbf557bc7b6c1c5df370db72ca46.myunraid.net/',action:'Open Unraid',glyph:'▥',access:'PRIVATE'},
+ {id:'unraid',group:'admin',name:'UNRAID',title:'The server',description:"Disks, containers, and the buttons you shouldn't press.",url:UNRAID_URL,action:'Open Unraid',glyph:'▥',access:'PRIVATE'},
  {id:'identity',group:'admin',name:'AUTHENTIK',title:'Accounts',description:'Who can sign in, and to what.',url:'https://auth.fatpigeon.ca/if/admin/',action:'Open Authentik',glyph:'♙',access:'PRIVATE'},
- {id:'sonarr',group:'admin',name:'SONARR',title:'TV shows',description:'What to download, and which episodes are missing.',url:'http://pigeoncoop.lan:8989/',action:'Open Sonarr',glyph:'▣',access:'PRIVATE'},
- {id:'radarr',group:'admin',name:'RADARR',title:'Movies',description:'Same idea as Sonarr, for movies.',url:'http://pigeoncoop.lan:7878/',action:'Open Radarr',glyph:'▧',access:'PRIVATE'},
- {id:'prowlarr',group:'admin',name:'PROWLARR',title:'Search indexes',description:'Where Sonarr and Radarr go looking for files.',url:'http://pigeoncoop.lan:9696/',action:'Open Prowlarr',glyph:'⌕',access:'PRIVATE'},
- {id:'downloads',group:'admin',name:'QBITTORRENT',title:'Downloads',description:'The queue. Leave the paused ones alone.',url:'http://pigeoncoop.lan:8080/',action:'Open qBittorrent',glyph:'⇣',access:'PRIVATE'},
- {id:'cleanup',group:'admin',name:'CLEANUPARR',title:'Queue cleanup',description:'Tidies up the download queue.',url:'http://pigeoncoop.lan:11011/',action:'Open Cleanuparr',glyph:'✦',access:'PRIVATE'},
- {id:'uptime',group:'admin',name:'UPTIME KUMA',title:'Are things up?',description:'Checks the services and notices when one falls over.',url:'http://pigeoncoop.lan:3006/',action:'Open Uptime Kuma',glyph:'♡',access:'PRIVATE'},
- {id:'beszel',group:'admin',name:'BESZEL',title:'Server graphs',description:'CPU, memory, and disk over time.',url:'http://pigeoncoop.lan:8090/',action:'Open Beszel',glyph:'▥',access:'PRIVATE'},
- {id:'scrutiny',group:'admin',name:'SCRUTINY',title:'Drive health',description:'SMART data. Are the disks dying.',url:'http://pigeoncoop.lan:8085/',action:'Open Scrutiny',glyph:'◎',access:'PRIVATE'},
- {id:'dozzle',group:'admin',name:'DOZZLE',title:'Container logs',description:'Read only. The dangerous buttons are gone.',url:'http://pigeoncoop.lan:9999/',action:'Open Dozzle',glyph:'≡',access:'PRIVATE'},
+ {id:'sonarr',group:'admin',name:'SONARR',title:'TV shows',description:'What to download, and which episodes are missing.',url:`http://${INTERNAL_HOST}:8989/`,action:'Open Sonarr',glyph:'▣',access:'PRIVATE'},
+ {id:'radarr',group:'admin',name:'RADARR',title:'Movies',description:'Same idea as Sonarr, for movies.',url:`http://${INTERNAL_HOST}:7878/`,action:'Open Radarr',glyph:'▧',access:'PRIVATE'},
+ {id:'prowlarr',group:'admin',name:'PROWLARR',title:'Search indexes',description:'Where Sonarr and Radarr go looking for files.',url:`http://${INTERNAL_HOST}:9696/`,action:'Open Prowlarr',glyph:'⌕',access:'PRIVATE'},
+ {id:'downloads',group:'admin',name:'QBITTORRENT',title:'Downloads',description:'The queue. Leave the paused ones alone.',url:`http://${INTERNAL_HOST}:8080/`,action:'Open qBittorrent',glyph:'⇣',access:'PRIVATE'},
+ {id:'cleanup',group:'admin',name:'CLEANUPARR',title:'Queue cleanup',description:'Tidies up the download queue.',url:`http://${INTERNAL_HOST}:11011/`,action:'Open Cleanuparr',glyph:'✦',access:'PRIVATE'},
+ {id:'uptime',group:'admin',name:'UPTIME KUMA',title:'Are things up?',description:'Checks the services and notices when one falls over.',url:`http://${INTERNAL_HOST}:3006/`,action:'Open Uptime Kuma',glyph:'♡',access:'PRIVATE'},
+ {id:'beszel',group:'admin',name:'BESZEL',title:'Server graphs',description:'CPU, memory, and disk over time.',url:`http://${INTERNAL_HOST}:8090/`,action:'Open Beszel',glyph:'▥',access:'PRIVATE'},
+ {id:'scrutiny',group:'admin',name:'SCRUTINY',title:'Drive health',description:'SMART data. Are the disks dying.',url:`http://${INTERNAL_HOST}:8085/`,action:'Open Scrutiny',glyph:'◎',access:'PRIVATE'},
+ {id:'dozzle',group:'admin',name:'DOZZLE',title:'Container logs',description:'Read only. The dangerous buttons are gone.',url:`http://${INTERNAL_HOST}:9999/`,action:'Open Dozzle',glyph:'≡',access:'PRIVATE'},
 ];
